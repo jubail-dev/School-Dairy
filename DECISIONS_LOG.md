@@ -11,3 +11,11 @@ The specification requires MongoDB/Mongoose and Better Auth. No migration has be
 ## 2026-12-30 — Exact role contract
 
 The application exposes exactly `ADMIN`, `TEACHER`, `STUDENT`, `PARENT`, and `ACTIVITY_COORDINATOR` in `lib/roles.ts`. Public registration is limited to `STUDENT` and `PARENT` at the contract level.
+
+## 2026-12-30 — Mongoose connection and model boundary
+
+MongoDB is implemented with Mongoose. The connection is server-only and cached globally for Next.js development reloads. Models are centralized in `lib/db/models.ts` and use `mongoose.models` reuse guards. No auth logic, route handlers, seed data, or dashboard behavior is part of this phase.
+
+## 2026-12-30 — No Prisma architecture
+
+The project requirements specify MongoDB/Mongoose, so the unused Prisma dependency from the initial scaffold was removed before adding the database layer.

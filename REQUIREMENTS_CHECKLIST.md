@@ -13,7 +13,8 @@ Status values: IMPLEMENTED, PARTIALLY IMPLEMENTED, BLOCKED, NOT IMPLEMENTED.
 | Error and access pages | PARTIALLY IMPLEMENTED | Custom error, unauthorized, and access-denied routes exist; production monitoring is pending. |
 | Better Auth login | NOT IMPLEMENTED | Add after persistence layer. |
 | Public registration restriction | NOT IMPLEMENTED | Role contract exists; server validation pending. |
-| MongoDB/Mongoose data layer | NOT IMPLEMENTED | No prior implementation existed; introduce deliberately. |
+| MongoDB/Mongoose data layer | PARTIALLY IMPLEMENTED | `lib/db/connect.ts` and `lib/db/models.ts` implement the server-only cached connection and initial 25 model domains; live connectivity is blocked until a MongoDB service/URI is configured. |
+| Database references, validation, timestamps, and indexes | IMPLEMENTED | Schemas include ObjectId references, required/enum/range validation, timestamps, indexes, and unique constraints for duplicate-sensitive records. |
 | Backend RBAC and ownership | NOT IMPLEMENTED | Add server-side authorization services. |
 | Admin dashboard and academic structure | NOT IMPLEMENTED | Pending Phase 4. |
 | Teacher workflows | NOT IMPLEMENTED | Pending Phase 5. |
