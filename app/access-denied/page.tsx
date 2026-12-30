@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function AccessDeniedPage() { return <main className="page"><div className="container"><div className="eyebrow">403 · Access denied</div><h1>This record is outside your access.</h1><p className="page-lead">School Diary checks role and resource ownership on the server. If you believe this is a mistake, contact your school administrator.</p><Link className="button primary" href="/">Return home</Link></div></main>; }

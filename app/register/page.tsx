@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function RegisterPage() { return <main className="page"><div className="container"><div className="eyebrow">Join your school</div><h1>Registration is being wired securely.</h1><p className="page-lead">Public registration will be limited to Student and Parent accounts, with server-side validation. It is not enabled until the account and parent–student relationship models are in place.</p><Link className="button primary" href="/contact">Contact the team</Link></div></main>; }
