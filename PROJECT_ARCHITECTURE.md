@@ -31,6 +31,14 @@ The workspace contained only `PROJECT_REQUIREMENTS.md`. No package manifest, app
 - `/login` and `/register` use a client-only shared form component with Zod validation, Better Auth client calls, loading/error/success states, and role-based UX redirects. These redirects are convenience behavior; backend authorization remains authoritative.
 - The shared public navbar reads the Better Auth client session for authenticated navigation and sign-out only. Role dashboard pages use `lib/auth/dashboard-guard.ts` and authoritative server checks before rendering a placeholder with the user’s name, email, and role. The five requested paths are `/admin/dashboard`, `/teacher/dashboard`, `/student/dashboard`, `/parent/dashboard`, and `/activity-coordinator/dashboard`; the older `/coordinator/dashboard` path redirects to the new coordinator path.
 
+## Phase 2.3 backend authorization foundation
+
+- `lib/authorization/index.ts` is the server-only authorization boundary. It provides authenticated-session checks, exact-role checks, permission checks, server-resolved domain identity, resource ownership checks, and consistent 401/403 JSON conversion for API handlers.
+- `lib/authorization/policy.ts` is the centralized five-role permission matrix. ADMIN has explicit school-wide administrative permissions; TEACHER is limited to assigned academic resources; STUDENT is limited to personal records; PARENT is limited to verified linked children; and ACTIVITY_COORDINATOR is limited to authorized activity ownership/participation operations. No client-supplied role or user ID is used as authority.
+- Parent access requires a persisted `Parent.isVerified` record and a child ID present in that record. Teacher access requires persisted assignment arrays on the Teacher profile. Activity Coordinator access is conservatively limited to activities whose persisted coordinator matches the resolved domain user; an Admin-managed authorization-assignment workflow is not yet implemented.
+- There are currently no business API routes or server actions beyond the Better Auth route, so no fabricated CRUD endpoints were added. Future protected handlers must call these utilities before querying or mutating Mongoose models and must derive ownership filters from the resolved server context.
+- The Mongoose domain `User` records and Better Auth `authUser` records do not yet have an explicit immutable identity-link field. Phase 2.3 resolves the existing domain user by the normalized Better Auth email and rejects missing or role-mismatched records; a dedicated immutable link should be added before production account/profile mutation workflows.
+
 ## Planned boundaries
 
 - `lib/auth`: Better Auth server configuration and session verification.

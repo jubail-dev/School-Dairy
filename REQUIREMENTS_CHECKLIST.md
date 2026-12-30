@@ -4,7 +4,7 @@ Status values: IMPLEMENTED, PARTIALLY IMPLEMENTED, BLOCKED, NOT IMPLEMENTED.
 
 | Area | Status | Evidence / next step |
 |---|---|---|
-| Exact five roles | PARTIALLY IMPLEMENTED | `lib/roles.ts` defines the five roles and dashboard paths; backend enforcement pending. |
+| Exact five roles | IMPLEMENTED FOR AUTHORIZATION FOUNDATION | `lib/roles.ts` and `lib/authorization/policy.ts` define and enforce exactly `ADMIN`, `TEACHER`, `STUDENT`, `PARENT`, and `ACTIVITY_COORDINATOR`. |
 | Public navigation and footer | PARTIALLY IMPLEMENTED | `app/layout.tsx` includes responsive public shell; auth-aware navigation pending. |
 | Home page | PARTIALLY IMPLEMENTED | `app/page.tsx` includes hero, features, workflow framing, AI framing, and CTAs; real auth CTAs pending. |
 | About page | IMPLEMENTED | `app/about/page.tsx` exists with mission, vision, and responsible AI content. |
@@ -17,7 +17,10 @@ Status values: IMPLEMENTED, PARTIALLY IMPLEMENTED, BLOCKED, NOT IMPLEMENTED.
 | Auth collection isolation | IMPLEMENTED | Better Auth uses `authUser`, `authSession`, `authAccount`, and `authVerification`; Mongoose domain models remain separate. |
 | MongoDB/Mongoose data layer | PARTIALLY IMPLEMENTED | `lib/db/connect.ts` and `lib/db/models.ts` implement the server-only cached connection and initial 25 model domains; live connectivity is blocked until a MongoDB service/URI is configured. |
 | Database references, validation, timestamps, and indexes | IMPLEMENTED | Schemas include ObjectId references, required/enum/range validation, timestamps, indexes, and unique constraints for duplicate-sensitive records. |
-| Backend RBAC and ownership | NOT IMPLEMENTED | Add server-side authorization services. |
+| Backend RBAC and ownership | PARTIALLY IMPLEMENTED | `lib/authorization/index.ts` provides server-only session/role/permission checks, student self-access, verified parent-child access, teacher assignment checks, and coordinator activity ownership checks. No business API/server-action workflows exist yet to apply them. |
+| Consistent unauthorized/forbidden responses | IMPLEMENTED FOR AUTHORIZATION FOUNDATION | `authorizationResponse()` converts authorization failures to generic 401/403 JSON responses without private-data leakage. |
+| Parent-student relationship safety | PARTIALLY IMPLEMENTED | Access requires a persisted verified Parent profile and child reference; no public linking workflow is exposed. Authorized admin linking/removal workflow remains a later requirement. |
+| Authorization tests | PARTIALLY IMPLEMENTED | Six executable policy tests cover unauthenticated/invalid roles, IDOR-style student access, unlinked parents, unassigned teachers, coordinator privilege boundaries, and valid admin access. Database-backed route tests await business endpoints and configured credentials. |
 | Role dashboard experiences | PLACEHOLDER ONLY | All five role paths render a guarded “Dashboard coming soon” page with account details and sign-out; full dashboards remain future work. |
 | Teacher workflows | NOT IMPLEMENTED | Pending Phase 5. |
 | Student workflows | NOT IMPLEMENTED | Pending Phase 6. |

@@ -31,3 +31,15 @@ Better Auth records use `authUser`, `authSession`, `authAccount`, and `authVerif
 ## 2026-12-30 — No unsafe fallback secret
 
 The auth instance requires a non-placeholder `BETTER_AUTH_SECRET` at runtime. No fallback secret is embedded in source code, and no `.env.local` values are read or printed.
+
+## 2026-12-30 — Centralized Phase 2.3 authorization boundary
+
+Authorization is centralized in `lib/authorization/index.ts` and `lib/authorization/policy.ts`. Server handlers must require the session and exact role before access, then apply server-resolved ownership checks. Client roles, route visibility, hidden fields, submitted user IDs, and submitted role values are never authorization inputs.
+
+## 2026-12-30 — Conservative relationship policy
+
+Parent access requires `Parent.isVerified === true` and membership in the persisted `children` references. There is no public parent-child linking flow. Teacher access requires assignment arrays stored on the Teacher profile. Activity Coordinator access is limited to activities assigned to the resolved coordinator user; no broader academic or administrative access is granted. Missing business workflows remain blocked rather than being invented.
+
+## 2026-12-30 — Existing identity bridge is temporary
+
+The current schemas do not contain an immutable Better Auth ID on the Mongoose `User` model. The Phase 2.3 foundation resolves the domain user by normalized email and rejects missing or role-mismatched records. Production profile/account workflows should add and backfill an immutable identity link before account mutation is implemented.

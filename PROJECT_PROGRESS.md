@@ -7,6 +7,7 @@ Last audited: 2026-12-30
 - Phase 1 — Foundation: IMPLEMENTED
 - Phase 2.1 — MongoDB/Mongoose database foundation: PARTIALLY IMPLEMENTED (schemas and cached connection utility are implemented; live connectivity is unverified without a configured MongoDB service)
 - Phase 2.2 — Better Auth integration: PARTIALLY IMPLEMENTED (server configuration, Mongo adapter, email/password endpoints, session helpers, registration role restrictions, login/register UI, authenticated navigation, sign-out, and protected placeholder dashboards are implemented; live account-flow verification is blocked by the placeholder local auth secret)
+- Phase 2.3 — Backend RBAC, ownership, and secure API authorization: PARTIALLY IMPLEMENTED (centralized authorization utilities, role matrix, ownership predicates, server-resolved parent/teacher/student checks, and executable policy tests are implemented; no business API/server-action workflows exist yet, and domain identity linking is still email-based)
 - Phase 3 — Public website/shared UI: PARTIALLY IMPLEMENTED (public shell and core pages)
 - Phases 4–14: NOT IMPLEMENTED
 
@@ -31,12 +32,16 @@ Last audited: 2026-12-30
 - Public registration defaults to Student and rejects Admin, Teacher, and Activity Coordinator role assignment.
 - Functional login and registration forms added with Zod validation, loading/error/success states, and role-based redirects.
 - Added server-guarded placeholder dashboards for all five roles, an authenticated public navbar, shared sign-out behavior, and the `/activity-coordinator/dashboard` route.
+- Added server-only authorization utilities in `lib/authorization`, including consistent 401/403 conversion, exact role permissions, verified parent-child checks, teacher assignment checks, student self-access checks, and activity coordinator ownership checks.
+- Added six executable authorization policy tests covering unauthenticated/invalid roles, student isolation, verified parent links, teacher assignments, coordinator restrictions, and admin access.
 
 ## Known blockers
 
 - No database or auth credentials are configured.
 - No user/session model exists yet.
 - Full role dashboards and feature APIs do not exist yet; current dashboard routes are intentionally placeholders only.
+- No business API routes or server actions exist yet beyond Better Auth; Phase 2.3 provides the authorization boundary future handlers must use.
+- The Mongoose `User` model has no immutable Better Auth identity-link field; the current authorization foundation uses normalized email matching and rejects missing or role-mismatched domain records.
 - Contact form currently acknowledges locally; production delivery needs a configured mail service.
 - npm reported 7 dependency vulnerabilities after install; these need a deliberate dependency review rather than an automatic force-fix.
 - Read-only MongoDB Atlas ping passed using the existing environment without printing the URI or credentials.
