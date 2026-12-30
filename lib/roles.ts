@@ -6,7 +6,7 @@ export const DASHBOARD_BY_ROLE: Record<Role, `/${string}`> = {
   TEACHER: '/teacher/dashboard',
   STUDENT: '/student/dashboard',
   PARENT: '/parent/dashboard',
-  ACTIVITY_COORDINATOR: '/coordinator/dashboard',
+  ACTIVITY_COORDINATOR: '/activity-coordinator/dashboard',
 };
 
 export const PUBLIC_REGISTRATION_ROLES = ['STUDENT', 'PARENT'] as const;

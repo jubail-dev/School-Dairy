@@ -1,2 +1,5 @@
-import Link from 'next/link';
-export default function LoginPage() { return <main className="page"><div className="container"><div className="eyebrow">Member access</div><h1>Login is the next foundation milestone.</h1><p className="page-lead">The public shell is ready, but no authentication provider or database was present in the audited workspace. Login will be enabled after Better Auth and MongoDB are configured server-side.</p><Link className="button primary" href="/contact">Contact the team</Link></div></main>; }
+import { LoginForm } from '@/components/auth-forms';
+
+export default function LoginPage() {
+  return <LoginForm />;
+}

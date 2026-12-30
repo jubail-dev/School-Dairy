@@ -19,3 +19,15 @@ MongoDB is implemented with Mongoose. The connection is server-only and cached g
 ## 2026-12-30 — No Prisma architecture
 
 The project requirements specify MongoDB/Mongoose, so the unused Prisma dependency from the initial scaffold was removed before adding the database layer.
+
+## 2026-12-30 — Better Auth uses the official native Mongo adapter
+
+Better Auth `1.7.32` uses its official MongoDB adapter with the native MongoDB driver. Mongoose continues to serve application-domain models. This avoids registering Mongoose schemas over Better Auth’s auth records and prevents collection conflicts.
+
+## 2026-12-30 — Auth collection names are explicit
+
+Better Auth records use `authUser`, `authSession`, `authAccount`, and `authVerification`; the existing Mongoose `User` model remains separate. Better Auth additional fields carry `role`, `status`, and `phone`, while server hooks prevent self-assigned privileged roles and role/status changes.
+
+## 2026-12-30 — No unsafe fallback secret
+
+The auth instance requires a non-placeholder `BETTER_AUTH_SECRET` at runtime. No fallback secret is embedded in source code, and no `.env.local` values are read or printed.

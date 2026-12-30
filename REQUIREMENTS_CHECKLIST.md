@@ -11,12 +11,14 @@ Status values: IMPLEMENTED, PARTIALLY IMPLEMENTED, BLOCKED, NOT IMPLEMENTED.
 | Features page | PARTIALLY IMPLEMENTED | `app/features/page.tsx` catalogs required areas; functional modules pending. |
 | Contact page | PARTIALLY IMPLEMENTED | Form validates browser-side and acknowledges locally; mail persistence/integration pending. |
 | Error and access pages | PARTIALLY IMPLEMENTED | Custom error, unauthorized, and access-denied routes exist; production monitoring is pending. |
-| Better Auth login | NOT IMPLEMENTED | Add after persistence layer. |
-| Public registration restriction | NOT IMPLEMENTED | Role contract exists; server validation pending. |
+| Better Auth login | PARTIALLY IMPLEMENTED | Functional `/login` UI calls Better Auth email/password sign-in with validation, loading/error states, and role redirects; live flow needs a real auth secret and manual browser/API testing. |
+| Server session retrieval and role authorization | IMPLEMENTED FOR PHASE 2.2 | `lib/auth/server.ts` provides `getServerSession`, `requireSession`, and `requireRole`; all five placeholder dashboard routes apply server-side session and exact-role checks. Protected feature routes are not part of this phase. |
+| Public registration restriction | IMPLEMENTED | Functional `/register` UI exposes only `STUDENT`/`PARENT`; Better Auth validation/hooks also permit only those roles, default to `STUDENT`, reject privileged role assignment, and block role/status updates. |
+| Auth collection isolation | IMPLEMENTED | Better Auth uses `authUser`, `authSession`, `authAccount`, and `authVerification`; Mongoose domain models remain separate. |
 | MongoDB/Mongoose data layer | PARTIALLY IMPLEMENTED | `lib/db/connect.ts` and `lib/db/models.ts` implement the server-only cached connection and initial 25 model domains; live connectivity is blocked until a MongoDB service/URI is configured. |
 | Database references, validation, timestamps, and indexes | IMPLEMENTED | Schemas include ObjectId references, required/enum/range validation, timestamps, indexes, and unique constraints for duplicate-sensitive records. |
 | Backend RBAC and ownership | NOT IMPLEMENTED | Add server-side authorization services. |
-| Admin dashboard and academic structure | NOT IMPLEMENTED | Pending Phase 4. |
+| Role dashboard experiences | PLACEHOLDER ONLY | All five role paths render a guarded “Dashboard coming soon” page with account details and sign-out; full dashboards remain future work. |
 | Teacher workflows | NOT IMPLEMENTED | Pending Phase 5. |
 | Student workflows | NOT IMPLEMENTED | Pending Phase 6. |
 | Parent workflows | NOT IMPLEMENTED | Pending Phase 7. |
