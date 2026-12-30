@@ -7,7 +7,7 @@ Last audited: 2026-12-30
 - Phase 1 — Foundation: IMPLEMENTED
 - Phase 2.1 — MongoDB/Mongoose database foundation: PARTIALLY IMPLEMENTED (schemas and cached connection utility are implemented; live connectivity is unverified without a configured MongoDB service)
 - Phase 2.2 — Better Auth integration: PARTIALLY IMPLEMENTED (server configuration, Mongo adapter, email/password endpoints, session helpers, registration role restrictions, login/register UI, authenticated navigation, sign-out, and protected placeholder dashboards are implemented; live account-flow verification is blocked by the placeholder local auth secret)
-- Phase 2.3 — Backend RBAC, ownership, and secure API authorization: PARTIALLY IMPLEMENTED (centralized authorization utilities, role matrix, ownership predicates, server-resolved parent/teacher/student checks, and executable policy tests are implemented; no business API/server-action workflows exist yet, and domain identity linking is still email-based)
+- Phase 2.3 — Backend RBAC, ownership, and secure API authorization: PARTIALLY IMPLEMENTED (centralized authorization utilities, role matrix, ownership predicates, server-resolved parent/teacher/student checks, immutable Better Auth ID mapping for newly created users, and executable policy tests are implemented; no business API/server-action workflows exist yet, and existing-user backfill is blocked pending trusted pairing)
 - Phase 3 — Public website/shared UI: PARTIALLY IMPLEMENTED (public shell and core pages)
 - Phases 4–14: NOT IMPLEMENTED
 
@@ -38,10 +38,10 @@ Last audited: 2026-12-30
 ## Known blockers
 
 - No database or auth credentials are configured.
-- No user/session model exists yet.
+- Better Auth owns authentication sessions; no separate business-session workflow exists yet.
 - Full role dashboards and feature APIs do not exist yet; current dashboard routes are intentionally placeholders only.
 - No business API routes or server actions exist yet beyond Better Auth; Phase 2.3 provides the authorization boundary future handlers must use.
-- The Mongoose `User` model has no immutable Better Auth identity-link field; the current authorization foundation uses normalized email matching and rejects missing or role-mismatched domain records.
+- The Mongoose `User.authUserId` mapping is now immutable, unique, and used for authorization. Existing users without a mapping remain blocked because automatic email-based backfill would be unsafe; a trusted migration decision is required.
 - Contact form currently acknowledges locally; production delivery needs a configured mail service.
 - npm reported 7 dependency vulnerabilities after install; these need a deliberate dependency review rather than an automatic force-fix.
 - Read-only MongoDB Atlas ping passed using the existing environment without printing the URI or credentials.

@@ -4,6 +4,8 @@ import { mongodbAdapter } from 'better-auth/adapters/mongodb';
 import { betterAuth, type BetterAuthOptions } from 'better-auth';
 
 import { getApplicationDatabase, getMongoClient } from '@/lib/db/mongo-client';
+import { UserModel } from '@/lib/db/models';
+import { connectToDatabase } from '@/lib/db/connect';
 import { PUBLIC_REGISTRATION_ROLES, ROLES, type Role } from '@/lib/roles';
 
 let authPromise: ReturnType<typeof createAuth> | null = null;
@@ -111,6 +113,9 @@ async function createAuth() {
           before: async (user) => {
             const requestedRole = user.role;
             if (requestedRole !== undefined && !isPublicRegistrationRole(requestedRole)) return false;
+            await connectToDatabase();
+            const existingDomainUser = await UserModel.exists({ email: user.email.toLowerCase() });
+            if (existingDomainUser) return false;
             return {
               data: {
                 ...user,
@@ -118,6 +123,19 @@ async function createAuth() {
                 status: 'ACTIVE',
               },
             };
+          },
+          after: async (user) => {
+            await connectToDatabase();
+            await UserModel.create({
+              authUserId: user.id,
+              name: user.name,
+              email: user.email.toLowerCase(),
+              emailVerified: user.emailVerified,
+              image: user.image,
+              phone: user.phone,
+              role: isPublicRegistrationRole(user.role) ? user.role : 'STUDENT',
+              status: 'ACTIVE',
+            });
           },
         },
         update: {

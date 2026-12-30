@@ -21,6 +21,7 @@ Status values: IMPLEMENTED, PARTIALLY IMPLEMENTED, BLOCKED, NOT IMPLEMENTED.
 | Consistent unauthorized/forbidden responses | IMPLEMENTED FOR AUTHORIZATION FOUNDATION | `authorizationResponse()` converts authorization failures to generic 401/403 JSON responses without private-data leakage. |
 | Parent-student relationship safety | PARTIALLY IMPLEMENTED | Access requires a persisted verified Parent profile and child reference; no public linking workflow is exposed. Authorized admin linking/removal workflow remains a later requirement. |
 | Authorization tests | PARTIALLY IMPLEMENTED | Six executable policy tests cover unauthenticated/invalid roles, IDOR-style student access, unlinked parents, unassigned teachers, coordinator privilege boundaries, and valid admin access. Database-backed route tests await business endpoints and configured credentials. |
+| Immutable Better Auth/domain-user mapping | PARTIALLY IMPLEMENTED | `User.authUserId` is unique, sparse, immutable, and used by `getAuthorizationContext`; newly created Better Auth users are mapped server-side. Existing records require a trusted reviewed backfill and are not auto-linked. |
 | Role dashboard experiences | PLACEHOLDER ONLY | All five role paths render a guarded “Dashboard coming soon” page with account details and sign-out; full dashboards remain future work. |
 | Teacher workflows | NOT IMPLEMENTED | Pending Phase 5. |
 | Student workflows | NOT IMPLEMENTED | Pending Phase 6. |

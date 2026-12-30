@@ -11,6 +11,7 @@ export const ACCOUNT_STATUS_VALUES = ['ACTIVE', 'INACTIVE', 'SUSPENDED'] as cons
 
 const userSchema = new Schema({
   name: { type: String, required: true, trim: true, maxlength: 120 },
+  authUserId: { type: String, trim: true, immutable: true, sparse: true, unique: true, index: true },
   email: { type: String, required: true, trim: true, lowercase: true, unique: true, index: true },
   emailVerified: { type: Boolean, default: false },
   image: { type: String, trim: true },

@@ -40,6 +40,8 @@ Authorization is centralized in `lib/authorization/index.ts` and `lib/authorizat
 
 Parent access requires `Parent.isVerified === true` and membership in the persisted `children` references. There is no public parent-child linking flow. Teacher access requires assignment arrays stored on the Teacher profile. Activity Coordinator access is limited to activities assigned to the resolved coordinator user; no broader academic or administrative access is granted. Missing business workflows remain blocked rather than being invented.
 
-## 2026-12-30 — Existing identity bridge is temporary
+## 2026-12-30 — Immutable Better Auth identity mapping
 
-The current schemas do not contain an immutable Better Auth ID on the Mongoose `User` model. The Phase 2.3 foundation resolves the domain user by normalized email and rejects missing or role-mismatched records. Production profile/account workflows should add and backfill an immutable identity link before account mutation is implemented.
+The Mongoose `User` model now stores `authUserId` as a unique sparse immutable field. New Better Auth user creation creates the corresponding domain User record with that exact server-generated Better Auth ID. Authorization resolves only by `session.user.id` and `User.authUserId`; email, submitted user IDs, and client roles are not authorization inputs.
+
+Existing records are not automatically linked. Email matching is insufficient for a safe migration, so existing users require a trusted reviewed pairing or explicit migration decision. Until then, an existing account without `authUserId` is denied domain authorization rather than guessed or silently linked.

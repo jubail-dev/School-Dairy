@@ -65,7 +65,7 @@ function asId(value: unknown): string | null {
 
 export async function getAuthorizationContext(requestHeaders?: Headers): Promise<OwnershipContext> {
   const session = await requireAuthorizedRole(ROLES, requestHeaders);
-  const domainUser = await UserModel.findOne({ email: session.user.email.toLowerCase(), status: 'ACTIVE' }).select('_id role').lean() as unknown as { _id: Types.ObjectId; role: Role } | null;
+  const domainUser = await UserModel.findOne({ authUserId: session.user.id, status: 'ACTIVE' }).select('_id role authUserId').lean() as unknown as { _id: Types.ObjectId; role: Role; authUserId: string } | null;
   if (!domainUser) return forbidden();
   const domainUserId = asId(domainUser?._id);
   if (!domainUserId || domainUser?.role !== session.user.role) return forbidden();
